@@ -6,13 +6,13 @@ var digDepth = 0;
 digButton.addEventListener("click", function(e) {
   e.preventDefault();
   
+  if (digButton.disabled) return;
+  
   digDepth++;
   
-  holeContent.style.height = "auto";
-  var newHeight = 80 + (digDepth * 25);
-  holeContent.style.height = newHeight + "px";
-  
+  holeContent.innerHTML = "";
   var text = "";
+  
   if (digDepth === 1) {
     text = "The dirt feels rough and cool under my beak. I can feel something small and old holding its breath beneath the surface.";
   } else if (digDepth === 2) {
@@ -24,12 +24,15 @@ digButton.addEventListener("click", function(e) {
     text += "<br/><span style='color:#e8cfa3'>Nothing comes back up but the weight of what I cannot name. The damp earth holds me steady when everything above feels like it will break.</span>";
     digButton.disabled = true;
     digButton.innerHTML = "Too deep";
-  } else if (digDepth > 4) {
+  } else {
     text += "<br/><span style='color:#8b7355'>Nothing comes back up but the weight of what I cannot name. The damp earth holds me steady when everything above feels like it will break.</span>";
     digButton.disabled = true;
     digButton.innerHTML = "Too deep";
   }
   
+  holeContent.style.height = "auto";
+  var newHeight = 80 + (digDepth * 25);
+  holeContent.style.height = newHeight + "px";
   holeContent.innerHTML = text;
 });
 
@@ -42,7 +45,7 @@ mabelButton.addEventListener("click", function(e) {
 });
 
 document.body.addEventListener("click", function(e) {
-  if (e.target.classList.contains("tap") && e.target.id !== "dig-button") {
+  if (e.target.classList.contains("tap") && e.target.id !== "dig-button" && !e.target.disabled) {
     holeContent.innerHTML = "";
     digButton.disabled = false;
     digDepth = 0;
