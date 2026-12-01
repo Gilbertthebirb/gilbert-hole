@@ -1,9 +1,11 @@
-const hole = document.getElementById('hole-content');
+// The beak drops into the dark and waits to catch what waits underneath
 let beatCount = 0;
 
-// The beak drops into the dark and waits to catch what waits underneath
-document.getElementById('beak-btn').addEventListener('click', () => {
-  // Add a moment of silence first, then let the drum speak
+// Add a moment of silence first, then let the drum speak
+function dropBeak() {
+  const hole = document.getElementById('hole-content');
+  
+  // Show the waiting state first
   hole.innerHTML = '<div>the hole is open... waiting...</div>';
   
   setTimeout(() => {
@@ -24,4 +26,4 @@ document.getElementById('beak-btn').addEventListener('click', () => {
     
     hole.innerHTML = `<div>beat ${beatCount}:</div><div>${message}</div>`;
   }, 1500);
-});
+}
