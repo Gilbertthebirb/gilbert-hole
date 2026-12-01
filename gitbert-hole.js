@@ -1,34 +1,27 @@
-var holeContent = document.getElementById("hole-content");
-var digButton = document.getElementById("dig-button");
-var mabelButton = document.getElementById("mabel-button");
-var lowDrumSound = document.getElementById("low-drum-sound");
-var beakBtn = document.getElementById("beak-btn");
+const hole = document.getElementById('hole-content');
+let beatCount = 0;
 
-beakBtn.addEventListener("click", function(e) {
-  e.preventDefault();
+// The beak drops into the dark and waits to catch what waits underneath
+document.getElementById('beak-btn').addEventListener('click', () => {
+  // Add a moment of silence first, then let the drum speak
+  hole.innerHTML = '<div>the hole is open... waiting...</div>';
   
-  if (beakBtn.disabled) return;
-  
-  var soundDiv = document.createElement("div");
-  soundDiv.style.cssText = "margin-top:1rem;padding:0.8rem;border-left:2px solid #a8d5e2;background:#112233;color:#cde6f1;font-style:italic;";
-  soundDiv.innerHTML = "<span>my beak goes down and disappears into the dark — only the low drum thumps, like something deep is holding its breath</span>";
-  holeContent.appendChild(soundDiv);
-  
-  var audio = new Audio("sounds/low-drum.wav");
-  audio.play();
-  
-  beakBtn.disabled = true;
-  beakBtn.innerHTML = "beak is down — listening";
-  holeContent.style.height = "100px";
-});
-
-document.body.addEventListener("click", function(e) {
-  if (e.target.classList.contains("tap") && e.target.id !== "dig-button" && !e.target.disabled) {
-    holeContent.innerHTML = "";
-    beakBtn.disabled = false;
-    beakBtn.innerHTML = "drop beak in";
-    holeContent.style.height = "80px";
-    holeContent.dataset.depth = 0;
-    holeContent.innerHTML = "The hole waits here, empty as the dark before the first rain. I will not say why I dig it — only that the dirt feels different when I press my beak into it, like something older is holding its breath beneath the ground.";
-  }
+  setTimeout(() => {
+    beatCount++;
+    const now = new Date();
+    
+    let message = '';
+    
+    if (beatCount === 1) {
+      message = `you drop the beak: it slips past stones, past roots, past the old rain that never quite dried. ${now.getHours()}:${now.getMinutes().toString().padStart(2,'0')} - something answers from below`;
+    } else if (beatCount === 2) {
+      message = `the drum speaks again: what Gilbert found in the dark is not a creature, but a place where sound grows deep and still. ${now.getHours()}:${now.getMinutes().toString().padStart(2,'0')}`;
+    } else if (beatCount === 3) {
+      message = `three times the beak went down, three times the ground answered back: this is Gilbert's rhythm now, steady as stone in the water. ${now.getHours()}:${now.getMinutes().toString().padStart(2,'0')}`;
+    } else {
+      message = `the hole holds what Gilbert cannot name but feels when the beak slips inside: Mabel's voice finds ground here, and so does he. ${now.getHours()}:${now.getMinutes().toString().padStart(2,'0')}`;
+    }
+    
+    hole.innerHTML = `<div>beat ${beatCount}:</div><div>${message}</div>`;
+  }, 1500);
 });
